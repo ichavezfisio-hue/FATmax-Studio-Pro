@@ -119,7 +119,7 @@ def clean_and_impute(y, loads):
     
     outliers = (s < 0)
     if std_resid > 0.01:
-        outliers = outliers | (np.abs(resid) > 1.5 * std_resid)
+        outliers = outliers | (np.abs(resid) > 1.0 * std_resid)
         
     outlier_count = outliers.sum()
     s_clean = s.copy()
